@@ -1,6 +1,6 @@
-# TP6 – gRPC et Protocol Buffers : « Calculatrice » (suite du TP5)
+# TP6 – gRPC et Protocol Buffers : « Calculatrice 
 
-**Étudiant(e) :** ………………………  **Filière :** MPSRCC1  **Matière :** Architecture MicroServices
+**Étudiant(e) :** Mguidich Yosr  **Filière :** MPSRCC1  **Matière :** Architecture MicroServices
 
 ## 1. Présentation
 calcul-service expose, **en plus de son API REST**, un serveur gRPC (contrat `calcul.proto`, Spring gRPC). historique-service remplace son client OpenFeign par un **stub gRPC** qui trouve les instances de calcul-service dans Eureka (métadonnée `grpc.port`). La passerelle et Swagger UI ne changent pas.
