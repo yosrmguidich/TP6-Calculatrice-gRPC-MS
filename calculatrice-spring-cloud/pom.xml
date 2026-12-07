@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent unique pour les 5 modules : meme version de Spring Boot partout -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.9</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.exemple</groupId>
+    <artifactId>calculatrice-spring-cloud</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>calculatrice-spring-cloud</name>
+
+    <modules>
+        <module>eureka-service</module>
+        <module>config-service</module> <!-- TP5, etape C.1 -->
+        <module>calcul-service</module>
+        <module>historique-service</module>
+        <module>gateway-service</module>
+    </modules>
+
+    <properties>
+        <java.version>21</java.version>
+        <spring-cloud.version>2025.1.4</spring-cloud.version>
+        <!-- TP6 : Spring gRPC, ligne 1.0.x = Spring Boot 4.0 -->
+        <spring-grpc.version>1.0.3</spring-grpc.version>
+        <!-- Versions de protoc et du plugin gRPC lances par Maven (celles du BOM Spring gRPC) -->
+        <protobuf.version>4.33.4</protobuf.version>
+        <grpc.version>1.77.1</grpc.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- TP6 : BOM Spring gRPC (versions de org.springframework.grpc, io.grpc, com.google.protobuf) -->
+            <dependency>
+                <groupId>org.springframework.grpc</groupId>
+                <artifactId>spring-grpc-dependencies</artifactId>
+                <version>${spring-grpc.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>
